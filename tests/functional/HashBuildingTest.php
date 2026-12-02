@@ -38,6 +38,7 @@ class HashBuildingTest extends FunctionalTestCase
         static::assertTrue($this->io->hasOutputThatMatches('~two/three/b1\.jsx~'));
         static::assertTrue($this->io->hasOutputThatMatches('~some-file\.js~'));
         static::assertTrue($this->io->hasOutputThatMatches('~c\.css~'));
+        static::assertFalse($this->io->hasOutputThatMatches('~snapshots\.jsx~'));
         static::assertSame([], $this->io->errors);
     }
 }
