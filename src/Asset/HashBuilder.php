@@ -140,7 +140,7 @@ final class HashBuilder
 
         foreach ($finder->files() as $fileInfo) {
             $path = $fileInfo->getRealPath();
-            if ($path) {
+            if ($path && is_file($path)) {
                 $rel = $fileInfo->getRelativePath()  . '/' . $fileInfo->getBasename();
                 $normalized = $this->filesystem->normalizePath($rel);
                 $this->io->writeVerbose("Will use '{$normalized}' file to calculate package hash");
